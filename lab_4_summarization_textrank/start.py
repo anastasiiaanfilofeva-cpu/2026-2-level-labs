@@ -4,6 +4,12 @@ TextRank summarizer starter
 
 # pylint:disable=unused-variable, unused-import, duplicate-code
 
+from lab_4_summarization_textrank.main import (
+    SentencePreprocessor,
+    SentenceEncoder,
+    TextGraph,
+    calculate_similarity,
+)
 
 def main() -> None:
     """
@@ -19,7 +25,38 @@ def main() -> None:
         "lab_4_summarization_textrank/assets/stop_words.txt", "r", encoding="utf-8"
     ) as text_file:
         stop_words = tuple(text_file.read().split("\n"))
-    result = None
+
+    punctuation = (
+        ".", ",", "!", "?"
+    )
+    sentence_preprocessor = SentencePreprocessor(
+        stop_words,
+        punctuation
+    )
+    sentence = sentence_preprocessor.get_sentences(text)
+
+    sentence_encoder = SentenceEncoder()
+    sentence_encoder.encode_sentences(sentence)
+
+    if len(sentence) >2:
+        similarity = calculate_similarity(
+            sentence[0].get_encoded(),
+            sentence[1].get_encoded()
+        )
+        print("Similarity:", similarity)
+
+    graph = TextGraph()
+    graph.build(sentence)
+
+    print(sentence_preprocessor)
+    print(sentence_encoder)
+    print(graph)
+
+    print("Number of sentences:", len(sentence))
+    print("Number of vertices:", len(graph))
+
+    result = graph.get_vertices()
+
     assert result
 
 
