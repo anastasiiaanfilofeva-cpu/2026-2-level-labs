@@ -24,11 +24,17 @@ def main() -> None:
         text = text_file.read()
     result = None
 
-    processor = TextProcessor('_')
+    test_processor = TextProcessor('_')
 
-    encoded_text = processor.encode(text[:30])
+    encoded = test_processor.encode("human-written")
+
+    print(test_processor._tokenize("human-written"))
+    print(encoded)
+    print(test_processor._storage)
+
+    encoded_text = test_processor.encode(text[:30])
     if  encoded_text is not None:
-        decoded_text = processor.decode(encoded_text)
+        decoded_text = test_processor.decode(encoded_text)
         print(f"Decoded text: {decoded_text}")
 
     processor = WordProcessor('</s>')
