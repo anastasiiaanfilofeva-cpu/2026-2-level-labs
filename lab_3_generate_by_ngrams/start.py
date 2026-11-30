@@ -26,18 +26,12 @@ def main() -> None:
     ) as text_file:
         text = text_file.read()
 
-    test_processor = TextProcessor('_')
+    print('Mark 4 task')
 
-    encoded = test_processor.encode("human-written")
-
-    print(test_processor._tokenize("human-written"))
-    print(encoded)
-    print(test_processor._storage)
-
-    encoded_text = test_processor.encode(text[:30])
-    if  encoded_text is not None:
-        decoded_text = test_processor.decode(encoded_text)
-        print(f"Decoded text: {decoded_text}")
+    text_processor = TextProcessor('_')
+    encoded_text = text_processor.encode(text)
+    if encoded_text is None:
+        return
 
     decoded_text = text_processor.decode(encoded_text)
     if decoded_text is None:
