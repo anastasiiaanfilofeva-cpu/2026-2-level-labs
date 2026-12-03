@@ -11,6 +11,7 @@ from lab_4_summarization_textrank.main import (
     TextGraph,
 )
 
+
 def main() -> None:
     """
     Launches an implementation.
