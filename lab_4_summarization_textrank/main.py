@@ -193,7 +193,7 @@ class SentencePreprocessor:
             str: String representation of the preprocessor.
         """
         return (
-            f"SentencePreprocessor(stop_words={len(self._remove_stop_words)}, "
+            f"SentencePreprocessor(stop_words={len(self._stop_words)}, "
             f"punctuation={len(self._punctuation)})"
         )
     def _clean_and_tokenize(self, text: str) -> tuple[str, ...]:
@@ -436,7 +436,7 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
     """
     if (
         not isinstance(sequence, Sequence)
-        or isinstance(sequence (str, bytes))
+        or isinstance(sequence, (str, bytes))
         or not isinstance(other_sequence, Sequence)
         or isinstance(other_sequence, (str, bytes))
     ):
@@ -534,8 +534,8 @@ class TextGraph:
             for row in self._matrix:
                 row.append(0.0)
 
-                new_row = [0.0] * len(self._vertices)
-                self._matrix.append(new_row)
+            new_row = [0.0] * len(self._vertices)
+            self._matrix.append(new_row)
 
 
     def build(self, sentences: Sequence[Sentence]) -> None:

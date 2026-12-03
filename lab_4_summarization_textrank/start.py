@@ -5,10 +5,10 @@ TextRank summarizer starter
 # pylint:disable=unused-variable, unused-import, duplicate-code
 
 from lab_4_summarization_textrank.main import (
-    SentencePreprocessor,
+    NaiveSummarizer,
     SentenceEncoder,
+    SentencePreprocessor,
     TextGraph,
-    calculate_similarity,
 )
 
 def main() -> None:
@@ -38,27 +38,17 @@ def main() -> None:
     sentence_encoder = SentenceEncoder()
     sentence_encoder.encode_sentences(sentence)
 
-    if len(sentence) >2:
-        similarity = calculate_similarity(
-            sentence[0].get_encoded(),
-            sentence[1].get_encoded()
-        )
-        print("Similarity:", similarity)
-
     graph = TextGraph()
     graph.build(sentence)
 
-    print(sentence_preprocessor)
-    print(sentence_encoder)
-    print(graph)
+    n_sentences = min(5, len(graph))
+    summariser = NaiveSummarizer(graph)
+    result = summariser.summarize(n_sentences)
 
-    print("Number of sentences:", len(sentence))
-    print("Number of vertices:", len(graph))
-
-    result = graph.get_vertices()
+    print("Summary")
+    print(result)
 
     assert result
-
 
 if __name__ == "__main__":
     main()
