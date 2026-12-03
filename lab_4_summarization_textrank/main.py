@@ -168,9 +168,9 @@ class SentencePreprocessor:
             punctuation (Sequence[str]): Punctuation symbols to remove during text cleaning.
         """
         if (
-           not isinstance(stop_words, Sequence)
-           or isinstance(stop_words, (str, bytes))
-           or not all(isinstance(word,str) for word in stop_words)
+            not isinstance(stop_words, Sequence)
+            or isinstance(stop_words, (str, bytes))
+            or not all(isinstance(word,str) for word in stop_words)
        ):
            raise IncorrectArgumentError("Incorrect input value")
 
@@ -279,7 +279,7 @@ class SentencePreprocessor:
         sentences = []
         start = 0
 
-        for index in range(len(text)):
+        for index, char in enumerate(text):
             if text[index] in ".!?":
                 next_index = index + 1
 
@@ -287,7 +287,7 @@ class SentencePreprocessor:
                     next_index < len(text)
                     and text[next_index].isspace()
                 ):
-                    next_index +=1
+                    next_index += 1
 
                 if (
                     next_index < len(text)
@@ -440,7 +440,7 @@ def calculate_similarity(sequence: Sequence, other_sequence: Sequence) -> float:
         or not isinstance(other_sequence, Sequence)
         or isinstance(other_sequence, (str, bytes))
     ):
-       raise IncorrectArgumentError("Incorrect input value")
+        raise IncorrectArgumentError("Incorrect input value")
 
     if not sequence or not other_sequence:
         return 0.0
@@ -556,12 +556,12 @@ class TextGraph:
         for sentence in sentences:
             self._add_vertex(sentence)
 
-        for index in range(len(sentences)):
-            for other_index in range(index + 1, len(sentences)):
-                if sentences[index] != sentences[other_index]:
+        for index, sentence in enumerate(sentences):
+            for other_sentence in sentences[index + 1:]:
+                if sentences != other_sentence:
                     self._add_edge(
-                        sentences[index],
-                        sentences[other_index]
+                        sentence,
+                        other_sentence
                     )
 
     def calculate_inout_score(self, vertex: Sentence) -> int:
@@ -633,7 +633,7 @@ class TextGraph:
         Returns:
             tuple[Sentence, ...]: Top n sentences with the highest similarity score sum.
         """
-        if type(n) is not int or n <= 0:
+        if not isinstance(n, int) or isinstance (n, bool) or n <= 0:
             raise IncorrectArgumentError("Incorrect input value")
 
         if not self._vertices:
@@ -641,16 +641,16 @@ class TextGraph:
 
         scores = []
 
-        for index in range(len(self._vertices)):
+        for index, vertex in enumerate(self._vertices):
             score = sum(self._matrix[index])
-            scores.append((score, self._vertices[index]))
+            scores.append((score, vertex))
 
         scores.sort(key=lambda item: item[0], reverse=True)
 
         result = []
 
-        for index in range(min(n, len(scores))):
-            result.append(scores[index][1])
+        for score, vertex in scores[:n]:
+            result.append(vertex)
 
         return tuple(result)
 
