@@ -466,8 +466,8 @@ class TextGraph:
         """
         Initializes an empty similarity graph.
         """
-        self._vertices = []
-        self._matrix = []
+        self._vertices: list[Sentence] = []
+        self._matrix: list[list[float]] = []
 
     def __len__(self) -> int:
         """
@@ -537,6 +537,8 @@ class TextGraph:
             new_row = [0.0] * len(self._vertices)
             self._matrix.append(new_row)
 
+            index = len(self._vertices) - 1
+            self._matrix[index][index] = 1.0
 
     def build(self, sentences: Sequence[Sentence]) -> None:
         """
@@ -558,7 +560,7 @@ class TextGraph:
 
         for index, sentence in enumerate(sentences):
             for other_sentence in sentences[index + 1:]:
-                if sentences != other_sentence:
+                if sentence != other_sentence:
                     self._add_edge(
                         sentence,
                         other_sentence
@@ -639,7 +641,7 @@ class TextGraph:
         if not self._vertices:
             raise TextGraphError("Graph is empty")
 
-        scores = []
+        scores: list[tuple[float, Sentence]] = []
 
         for index, vertex in enumerate(self._vertices):
             score = sum(self._matrix[index])
@@ -647,7 +649,7 @@ class TextGraph:
 
         scores.sort(key=lambda item: item[0], reverse=True)
 
-        result = []
+        result: list[Sentence] = []
 
         for score, vertex in scores[:n]:
             result.append(vertex)
