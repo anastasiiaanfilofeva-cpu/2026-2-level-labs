@@ -392,7 +392,7 @@ class SentenceEncoder:
 
         for token in tokens:
             if token not in self._word2id:
-                self._last +=1
+                self.last +=1
 
                 self._word2id[token] = self.last
                 self._id2word[self.last] = token
@@ -669,6 +669,9 @@ class NaiveSummarizer:
         Args:
             graph (TextGraph): Built graph of encoded sentences.
         """
+        if not isinstance(graph, TextGraph):
+            raise IncorrectArgumentError("Incorrect input value")
+        self._graph = graph
 
     def __str__(self) -> str:
         """
@@ -677,6 +680,7 @@ class NaiveSummarizer:
         Returns:
             str: String representation of the summarizer.
         """
+        return f"NaiveSummarizer(graph={self._graph})"
 
     def _get_top_n_sentences(self, n: int) -> tuple[Sentence, ...]:
         """
@@ -688,6 +692,9 @@ class NaiveSummarizer:
         Returns:
             tuple[Sentence, ...]: Top n sentences with the highest significance scores.
         """
+        if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
+            raise IncorrectArgumentError("Incorrect input value")
+        return self._graph.get_top_n_sentences(n)
 
     def summarize(self, n_sentences: int) -> str:
         """
@@ -699,7 +706,14 @@ class NaiveSummarizer:
         Returns:
             str: Selected sentences in source order.
         """
+        top_sentences = self._get_top_n_sentences(n_sentences)
 
+        sorted_sentences = sorted(
+            top_sentences,
+            key=lambda sentence: sentence.get_position(),
+        )
+        texts = [sentence.get_text() for sentence in sorted_sentences]
+        return "\n".join(texts)
 
 class TextRankSummarizer(NaiveSummarizer):
     """
