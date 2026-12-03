@@ -172,12 +172,12 @@ class SentencePreprocessor:
             or isinstance(stop_words, (str, bytes))
             or not all(isinstance(word,str) for word in stop_words)
        ):
-           raise IncorrectArgumentError("Incorrect input value")
+            raise IncorrectArgumentError("Incorrect input value")
 
         if (
             not isinstance(punctuation, Sequence)
             or isinstance(punctuation, (str, bytes))
-            or not all (isinstance(mark, str) for mark in punctuation)
+            or not all(isinstance(mark, str) for mark in punctuation)
         ):
             raise IncorrectArgumentError("Incorrect input value")
 
@@ -280,7 +280,7 @@ class SentencePreprocessor:
         start = 0
 
         for index, char in enumerate(text):
-            if text[index] in ".!?":
+            if char in ".!?":
                 next_index = index + 1
 
                 while (
