@@ -12,6 +12,8 @@ Summarize text using TextRank algorithm
 """
 
 # pylint:disable=too-few-public-methods, unused-argument, super-init-not-called
+from operator import index
+from operator import index
 from typing import Sequence
 
 PreprocessedSentence = tuple[str, ...]
@@ -286,31 +288,22 @@ class SentencePreprocessor:
 
         text = " ".join(text.split())
 
-        sentences = []
+        sentences: list[Sentence] = []
         start = 0
 
         for index, char in enumerate(text):
             if char in ".!?":
-                next_index = index + 1
+                next_text = text[index + 1:].lstrip()
 
-                while (
-                    next_index < len(text)
-                    and text[next_index].isspace()
-                ):
-                    next_index += 1
-
-                if (
-                    next_index < len(text)
-                    and text[next_index].isupper()
-                ):
+                if next_text and next_text[0].isupper():\
                     sentence_text = text[start:index + 1].strip()
 
-                    if sentence_text:
-                        sentences.append(
-                            Sentence(sentence_text, len(sentences))
-                        )
+                if sentence_text:
+                    sentences.append(
+                        Sentence(sentence_text, len(sentences))
+                    )
 
-                    start = next_index
+                start = index + 1
 
         last_sentence = text[start:].strip()
 
