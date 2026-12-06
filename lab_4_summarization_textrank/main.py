@@ -13,7 +13,6 @@ Summarize text using TextRank algorithm
 
 # pylint:disable=too-few-public-methods, unused-argument, super-init-not-called
 from operator import index
-from operator import index
 from typing import Sequence
 
 PreprocessedSentence = tuple[str, ...]
@@ -295,15 +294,15 @@ class SentencePreprocessor:
             if char in ".!?":
                 next_text = text[index + 1:].lstrip()
 
-                if next_text and next_text[0].isupper():\
+                if next_text and next_text[0].isupper():
                     sentence_text = text[start:index + 1].strip()
 
-                if sentence_text:
-                    sentences.append(
-                        Sentence(sentence_text, len(sentences))
-                    )
+                    if sentence_text:
+                        sentences.append(
+                            Sentence(sentence_text, len(sentences))
+                        )
 
-                start = index + 1
+                    start = index + 1
 
         last_sentence = text[start:].strip()
 
